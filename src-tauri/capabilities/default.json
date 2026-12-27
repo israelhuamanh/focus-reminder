@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default permissions for Focus Reminder main overlay and on-demand settings window",
+  "windows": ["main", "settings"],
+  "permissions": [
+    "core:default"
+  ]
+}
