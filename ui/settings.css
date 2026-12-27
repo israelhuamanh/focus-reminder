@@ -1,0 +1,555 @@
+/**
+ * Focus Reminder — Apple HIG Settings Window Stylesheet
+ * Grounded in settings.md, toggles.md, text-fields.md, liquid-glass.md, color.md, typography.md
+ * Layer Discipline: Liquid Glass ONLY on floating toolbar/footer; standard grouped materials in content layer.
+ */
+
+:root {
+  --system-label: rgba(0, 0, 0, 0.88);
+  --system-secondary-label: rgba(60, 60, 67, 0.62);
+  --system-tertiary-label: rgba(60, 60, 67, 0.36);
+
+  --system-grouped-bg: #f2f2f7;
+  --system-card-bg: #ffffff;
+  --system-input-bg: rgba(118, 118, 128, 0.08);
+  --system-input-border: rgba(60, 60, 67, 0.18);
+  --system-separator: rgba(60, 60, 67, 0.14);
+
+  --toolbar-glass-bg: rgba(245, 245, 247, 0.76);
+  --toolbar-glass-border: rgba(60, 60, 67, 0.14);
+
+  --system-blue: #007aff;
+  --system-blue-hover: #0066d6;
+  --system-blue-active: #0051b3;
+  --system-green: #34c759;
+  --system-orange: #ff9500;
+  --system-red: #ff3b30;
+
+  --btn-tinted-bg: rgba(120, 120, 128, 0.14);
+  --btn-tinted-hover: rgba(120, 120, 128, 0.22);
+  --btn-tinted-border: rgba(0, 0, 0, 0.06);
+
+  --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --system-label: rgba(255, 255, 255, 0.92);
+    --system-secondary-label: rgba(235, 235, 245, 0.60);
+    --system-tertiary-label: rgba(235, 235, 245, 0.32);
+
+    --system-grouped-bg: #1c1c1e;
+    --system-card-bg: #2c2c2e;
+    --system-input-bg: rgba(118, 118, 128, 0.24);
+    --system-input-border: rgba(255, 255, 255, 0.14);
+    --system-separator: rgba(255, 255, 255, 0.10);
+
+    --toolbar-glass-bg: rgba(28, 28, 30, 0.78);
+    --toolbar-glass-border: rgba(255, 255, 255, 0.10);
+
+    --system-blue: #0a84ff;
+    --system-blue-hover: #409cff;
+    --system-blue-active: #006ee6;
+    --system-green: #30d158;
+    --system-orange: #ff9f0a;
+    --system-red: #ff453a;
+
+    --btn-tinted-bg: rgba(255, 255, 255, 0.12);
+    --btn-tinted-hover: rgba(255, 255, 255, 0.18);
+    --btn-tinted-border: rgba(255, 255, 255, 0.08);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  font-size: 13px; /* macOS default body/control point size (typography.md) */
+  line-height: 18px;
+  letter-spacing: -0.08px; /* macOS 13pt tracking */
+  background-color: var(--system-grouped-bg);
+  color: var(--system-label);
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   FLOATING FUNCTIONAL LAYER (Liquid Glass Toolbar & Footer)
+   ========================================================================== */
+.settings-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  background: var(--toolbar-glass-bg);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border-bottom: 1px solid var(--toolbar-glass-border);
+}
+
+.toolbar-heading {
+  margin: 0;
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: -0.43px;
+}
+
+.toolbar-subtitle {
+  margin: 2px 0 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0px;
+  color: var(--system-secondary-label);
+}
+
+.settings-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  background: var(--toolbar-glass-bg);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  border-top: 1px solid var(--toolbar-glass-border);
+}
+
+.footer-note {
+  font-size: 12px;
+  color: var(--system-secondary-label);
+}
+
+/* ==========================================================================
+   CONTENT LAYER: GROUPED FORM CARDS
+   ========================================================================== */
+.settings-content {
+  padding: 16px 20px 24px;
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.group-card {
+  background-color: var(--system-card-bg);
+  border-radius: 14px;
+  border: 1px solid var(--system-separator);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.form-row {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--system-separator);
+}
+
+.form-row:last-child {
+  border-bottom: none;
+}
+
+.source-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.source-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.source-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.source-icon-google {
+  background: rgba(10, 132, 255, 0.14);
+  color: var(--system-blue);
+}
+
+.source-icon-notion {
+  background: rgba(255, 159, 10, 0.15);
+  color: var(--system-orange);
+}
+
+.source-title-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.source-title {
+  margin: 0;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.23px;
+}
+
+.source-desc {
+  margin: 2px 0 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--system-secondary-label);
+}
+
+.source-body.is-disabled {
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.action-between-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-preview-row {
+  background: rgba(120, 120, 128, 0.04);
+}
+
+/* Status Pills */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 980px;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06px;
+  background: var(--btn-tinted-bg);
+  color: var(--system-secondary-label);
+}
+
+.status-pill.is-connected {
+  background: rgba(52, 199, 89, 0.16);
+  color: var(--system-green);
+}
+
+/* ==========================================================================
+   APPLE SWITCH & CHECKBOX (toggles.md)
+   ========================================================================== */
+.apple-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.apple-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switch-track {
+  width: 44px;
+  height: 26px;
+  background-color: rgba(120, 120, 128, 0.28);
+  border-radius: 980px;
+  position: relative;
+  transition: background-color 0.22s var(--apple-ease);
+}
+
+.switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+  transition: transform 0.22s var(--apple-ease);
+}
+
+.apple-switch input:checked + .switch-track {
+  background-color: var(--system-green);
+}
+
+.apple-switch input:checked + .switch-track .switch-thumb {
+  transform: translateX(18px);
+}
+
+.apple-switch input:focus-visible + .switch-track {
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.45);
+}
+
+.apple-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.apple-checkbox-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--system-blue);
+  cursor: pointer;
+}
+
+.checkbox-label {
+  font-size: 12px;
+  color: var(--system-label);
+}
+
+/* ==========================================================================
+   TEXT FIELDS & SELECTORS (text-fields.md)
+   ========================================================================== */
+.form-block {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--system-separator);
+}
+
+.field-header-line {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 8px;
+}
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--system-label);
+  margin-bottom: 4px;
+}
+
+.sub-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--system-secondary-label);
+  margin-bottom: 4px;
+}
+
+.field-hint {
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.06px;
+  color: var(--system-secondary-label);
+}
+
+.apple-input,
+.apple-select {
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--system-input-border);
+  background-color: var(--system-input-bg);
+  color: var(--system-label);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.apple-input:focus,
+.apple-select:focus {
+  border-color: var(--system-blue);
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.28);
+}
+
+.input-with-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.columns-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.columns-grid.two-cols {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 560px) {
+  .columns-grid,
+  .columns-grid.two-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.top-gap-sm {
+  margin-top: 8px;
+}
+
+.top-gap-md {
+  margin-top: 12px;
+}
+
+/* Progressive Disclosure */
+.disclosure-row {
+  border-bottom: 1px solid var(--system-separator);
+}
+
+.disclosure-row:last-child {
+  border-bottom: none;
+}
+
+.disclosure-summary {
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--system-secondary-label);
+  cursor: pointer;
+  user-select: none;
+}
+
+.disclosure-summary:hover {
+  color: var(--system-label);
+}
+
+.disclosure-content {
+  padding: 6px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   BUTTONS & FEEDBACK BANNER (buttons.md & feedback.md)
+   ========================================================================== */
+.inline-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 16px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.08px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.14s var(--apple-ease),
+    transform 0.14s var(--apple-ease);
+}
+
+.btn-compact {
+  min-height: 30px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.btn-primary {
+  background-color: var(--system-blue);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--system-blue-hover);
+}
+
+.btn-primary:active {
+  background-color: var(--system-blue-active);
+}
+
+.btn-tinted {
+  background-color: var(--btn-tinted-bg);
+  border-color: var(--btn-tinted-border);
+  color: var(--system-label);
+}
+
+.btn-tinted:hover {
+  background-color: var(--btn-tinted-hover);
+}
+
+.btn-destructive-subtle {
+  background-color: rgba(255, 59, 48, 0.12);
+  color: var(--system-red);
+}
+
+.btn-destructive-subtle:hover {
+  background-color: rgba(255, 59, 48, 0.20);
+}
+
+.feedback-banner {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 500;
+  border: 1px solid var(--system-separator);
+  background-color: var(--system-card-bg);
+}
+
+.feedback-banner.is-success {
+  border-color: rgba(52, 199, 89, 0.35);
+  background-color: rgba(52, 199, 89, 0.12);
+  color: var(--system-label);
+}
+
+.feedback-banner.is-error {
+  border-color: rgba(255, 59, 48, 0.35);
+  background-color: rgba(255, 59, 48, 0.12);
+  color: var(--system-label);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch-track,
+  .switch-thumb,
+  .btn {
+    transition: none !important;
+  }
+}
