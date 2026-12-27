@@ -1,0 +1,180 @@
+/**
+ * Focus Reminder - Apple Human Interface Guidelines Design Tokens & Rules
+ * Extracted mathematically and visually from https://github.com/dickwu/apple-design-skill
+ * References: typography.md, materials.md, liquid-glass.md, color.md, motion.md, buttons.md
+ */
+
+/* ==========================================================================
+   1. SEMANTIC COLOR TOKENS & SYSTEM MATERIALS (Apple HIG)
+   ========================================================================== */
+:root {
+  /* Dynamic Semantic Labels (Light Mode) */
+  --system-label: rgba(0, 0, 0, 0.88);
+  --system-secondary-label: rgba(60, 60, 67, 0.60);
+  --system-tertiary-label: rgba(60, 60, 67, 0.30);
+  --system-quaternary-label: rgba(60, 60, 67, 0.18);
+
+  /* Backgrounds & Fills */
+  --system-background: #ffffff;
+  --system-secondary-background: #f2f2f7;
+  --system-grouped-background: #f2f2f7;
+  --system-fill-secondary: rgba(120, 120, 128, 0.16);
+  --system-fill-tertiary: rgba(118, 118, 128, 0.12);
+
+  /* Separators */
+  --system-separator: rgba(60, 60, 67, 0.20);
+  --system-opaque-separator: #c6c6c8;
+
+  /* Accent & System Tints */
+  --system-blue: #007aff;
+  --system-blue-hover: #0066d6;
+  --system-blue-active: #0051b3;
+  --system-red: #ff3b30;
+  --system-green: #34c759;
+  --system-orange: #ff9500;
+
+  /* Liquid Glass & Translucency (Regular Variant from liquid-glass.md) */
+  --overlay-bg: rgba(245, 245, 247, 0.40);
+  --overlay-dim: rgba(0, 0, 0, 0.28);
+  --card-glass-bg: rgba(255, 255, 255, 0.82);
+  --card-glass-border: rgba(255, 255, 255, 0.65);
+  --card-glass-inner-highlight: rgba(255, 255, 255, 0.75);
+  --card-shadow: 0 24px 64px rgba(0, 0, 0, 0.14), 0 4px 16px rgba(0, 0, 0, 0.06);
+
+  /* Button Translucent Materials */
+  --btn-secondary-bg: rgba(120, 120, 128, 0.14);
+  --btn-secondary-border: rgba(0, 0, 0, 0.08);
+  --btn-secondary-hover: rgba(120, 120, 128, 0.22);
+  --btn-secondary-active: rgba(120, 120, 128, 0.28);
+
+  /* Apple Fluid Spring Timing Function */
+  --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --apple-spring-duration: 0.38s;
+  --apple-press-duration: 0.14s;
+
+  /* Squircle / Geometry Tokens */
+  --card-radius: 28px;
+  --button-radius: 14px;
+  --pill-radius: 980px;
+  --badge-radius: 8px;
+}
+
+/* Dark Mode Native Adaptation (dark-mode.md & color.md) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --system-label: rgba(255, 255, 255, 0.94);
+    --system-secondary-label: rgba(235, 235, 245, 0.60);
+    --system-tertiary-label: rgba(235, 235, 245, 0.30);
+    --system-quaternary-label: rgba(235, 235, 245, 0.16);
+
+    --system-background: #000000;
+    --system-secondary-background: #1c1c1e;
+    --system-grouped-background: #1c1c1e;
+    --system-fill-secondary: rgba(120, 120, 128, 0.32);
+    --system-fill-tertiary: rgba(118, 118, 128, 0.24);
+
+    --system-separator: rgba(84, 84, 88, 0.36);
+    --system-opaque-separator: #38383a;
+
+    --system-blue: #0a84ff;
+    --system-blue-hover: #409cff;
+    --system-blue-active: #006ee6;
+    --system-red: #ff453a;
+    --system-green: #30d158;
+    --system-orange: #ff9f0a;
+
+    /* Liquid Glass in Dark Mode */
+    --overlay-bg: rgba(18, 18, 20, 0.60);
+    --overlay-dim: rgba(0, 0, 0, 0.45);
+    --card-glass-bg: rgba(36, 36, 38, 0.78);
+    --card-glass-border: rgba(255, 255, 255, 0.14);
+    --card-glass-inner-highlight: rgba(255, 255, 255, 0.18);
+    --card-shadow: 0 32px 80px rgba(0, 0, 0, 0.65), 0 8px 24px rgba(0, 0, 0, 0.45);
+
+    --btn-secondary-bg: rgba(255, 255, 255, 0.12);
+    --btn-secondary-border: rgba(255, 255, 255, 0.12);
+    --btn-secondary-hover: rgba(255, 255, 255, 0.20);
+    --btn-secondary-active: rgba(255, 255, 255, 0.26);
+  }
+}
+
+/* ==========================================================================
+   2. TYPOGRAPHIC SCALE & TRACKING (typography.md)
+   ========================================================================== */
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: transparent;
+  color: var(--system-label);
+}
+
+/* Exact Apple Tracking / Letter Spacing Scale */
+.text-large-title {
+  font-size: 34px;
+  line-height: 41px;
+  font-weight: 700;
+  letter-spacing: 0.38px;
+}
+
+.text-title-1 {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: 0.36px;
+}
+
+.text-title-2 {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: 0.34px;
+}
+
+.text-title-3 {
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 600;
+  letter-spacing: -0.45px;
+}
+
+.text-headline {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: -0.43px;
+}
+
+.text-body {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: -0.43px;
+}
+
+.text-callout {
+  font-size: 16px;
+  line-height: 21px;
+  font-weight: 400;
+  letter-spacing: -0.31px;
+}
+
+.text-subhead {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: -0.23px;
+}
+
+.text-footnote {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: -0.08px;
