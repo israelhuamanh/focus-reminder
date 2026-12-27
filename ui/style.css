@@ -178,3 +178,333 @@ body {
   line-height: 18px;
   font-weight: 400;
   letter-spacing: -0.08px;
+}
+
+.text-caption-1 {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+
+.text-caption-2 {
+  font-size: 11px;
+  line-height: 13px;
+  font-weight: 400;
+  letter-spacing: 0.06px;
+}
+
+/* ==========================================================================
+   3. OVERLAY & LIQUID GLASS MATERIALS (liquid-glass.md & materials.md)
+   ========================================================================== */
+.overlay-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+  background-color: var(--overlay-dim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--apple-spring-duration) var(--apple-ease);
+}
+
+/* Vibrancy layer: Exact blur(28px) saturate(1.4) from liquid-glass.md */
+.vibrancy-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--overlay-bg);
+  backdrop-filter: blur(28px) saturate(1.4);
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+  z-index: 1;
+}
+
+/* Overlay Active State */
+.overlay-container.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   4. MODAL CARD GEOMETRY & CURVATURE (live-activities.md & layout.md)
+   Continuous superellipse curvature & concentric margins
+   ========================================================================== */
+.reminder-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 490px;
+  margin: 24px;
+  padding: 32px;
+  box-sizing: border-box;
+
+  /* Translucent Liquid Glass Fill */
+  background: var(--card-glass-bg);
+  backdrop-filter: blur(40px) saturate(1.5);
+  -webkit-backdrop-filter: blur(40px) saturate(1.5);
+
+  /* Continuous Curvature Squircle */
+  border-radius: var(--card-radius);
+  -webkit-corner-smoothing: antialiased;
+  corner-smoothing: 100%;
+
+  /* Specular Hairline Border & Elevation Shadow */
+  border: 1px solid var(--card-glass-border);
+  box-shadow: var(--card-shadow);
+
+  /* Entrance microinteraction */
+  transform: scale(0.93) translateY(12px);
+  opacity: 0;
+  transition:
+    transform var(--apple-spring-duration) var(--apple-ease),
+    opacity var(--apple-spring-duration) var(--apple-ease);
+}
+
+.overlay-container.is-active .reminder-card {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+/* Specular Hairline Reflection */
+.card-glass-specular {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--card-glass-inner-highlight) 30%,
+    var(--card-glass-inner-highlight) 70%,
+    transparent 100%
+  );
+  border-top-left-radius: var(--card-radius);
+  border-top-right-radius: var(--card-radius);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   5. CARD CONTENT HIERARCHY (layout.md & writing.md)
+   ========================================================================== */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.calendar-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  background: var(--system-fill-secondary);
+  border-radius: var(--badge-radius);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: -0.08px;
+  color: var(--system-secondary-label);
+}
+
+.calendar-indicator-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--system-blue);
+  box-shadow: 0 0 6px rgba(10, 132, 255, 0.5);
+  flex-shrink: 0;
+}
+
+.urgency-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  background: rgba(255, 59, 48, 0.12);
+  color: var(--system-red);
+  border-radius: var(--pill-radius);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0px;
+  text-transform: uppercase;
+}
+
+.card-content {
+  margin-bottom: 28px;
+}
+
+.reminder-title {
+  margin: 0 0 14px 0;
+  color: var(--system-label);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: 0.36px; /* Apple title1 spec */
+  word-wrap: break-word;
+}
+
+.reminder-meta-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--system-secondary-label);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: -0.23px; /* Apple subhead spec */
+}
+
+.meta-icon {
+  width: 16px;
+  height: 16px;
+  stroke: var(--system-secondary-label);
+  flex-shrink: 0;
+}
+
+.reminder-time {
+  font-weight: 600;
+  color: var(--system-label);
+}
+
+/* ==========================================================================
+   6. ACTION CONTROLS & MICROINTERACTIONS (buttons.md & motion.md)
+   ========================================================================== */
+.card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px; /* Apple Minimum Touch & Hit Target */
+  padding: 0 16px;
+  border-radius: var(--button-radius);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.23px;
+  cursor: pointer;
+  outline: none;
+  box-sizing: border-box;
+  position: relative;
+  transform: scale(1);
+  transition:
+    background-color var(--apple-press-duration) var(--apple-ease),
+    border-color var(--apple-press-duration) var(--apple-ease),
+    transform var(--apple-press-duration) var(--apple-ease),
+    box-shadow var(--apple-press-duration) var(--apple-ease);
+}
+
+/* Microinteraction: Tactile Press State */
+.btn:active {
+  transform: scale(0.965);
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.45);
+}
+
+/* Keyboard Shortcut Hint */
+.btn-shortcut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  line-height: 1;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Mono", Menlo, monospace;
+  font-weight: 500;
+  padding: 2px 5px;
+  border-radius: 4px;
+  opacity: 0.65;
+}
+
+/* Secondary Button: Apple Tinted / Glass Style */
+.btn-secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--system-label);
+  border-color: var(--btn-secondary-border);
+}
+
+.btn-secondary:hover {
+  background: var(--btn-secondary-hover);
+}
+
+.btn-secondary:active {
+  background: var(--btn-secondary-active);
+}
+
+.btn-secondary .btn-shortcut {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--system-secondary-label);
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn-secondary .btn-shortcut {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* Primary Button: Apple Prominent Accent Style */
+.btn-primary {
+  background: var(--system-blue);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.28);
+}
+
+.btn-primary:hover {
+  background: var(--system-blue-hover);
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.38);
+}
+
+.btn-primary:active {
+  background: var(--system-blue-active);
+  box-shadow: 0 1px 4px rgba(0, 122, 255, 0.2);
+}
+
+.btn-primary .btn-shortcut {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   7. ACCESSIBILITY OVERRIDES (accessibility.md)
+   ========================================================================== */
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .overlay-container,
+  .reminder-card,
+  .btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Increased Contrast Support */
+@media (prefers-contrast: more) {
+  .reminder-card {
+    border: 2px solid var(--system-label);
+    background: var(--system-background);
+  }
+  .btn {
+    border: 2px solid currentColor;
+  }
+}
