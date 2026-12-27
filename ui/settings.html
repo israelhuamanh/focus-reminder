@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración de Focus Reminder</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <!-- Functional Layer: Translucent Liquid Glass Toolbar -->
+  <header class="settings-toolbar">
+    <div class="toolbar-titles">
+      <h1 class="toolbar-heading">Conexiones y Fuentes</h1>
+      <p class="toolbar-subtitle">Vincula tu cuenta en el navegador para recibir recordatorios a pantalla completa</p>
+    </div>
+    <button type="button" class="btn btn-tinted btn-compact" id="btnSyncNow" title="Consultar eventos de las próximas 24 horas">
+      Sincronizar Ahora
+    </button>
+  </header>
+
+  <!-- Content Layer: Clean End-User Apple Grouped Form -->
+  <main class="settings-content">
+    <div class="feedback-banner" id="feedbackBanner" role="status" aria-live="polite" hidden></div>
+
+    <!-- =====================================================================
+         GROUP 1: GOOGLE CALENDAR (1-Click Browser OAuth)
+         ===================================================================== -->
+    <section class="grouped-section" aria-labelledby="googleHeading">
+      <div class="group-card">
+        <div class="form-row source-header-row">
+          <div class="source-identity">
+            <div class="source-icon source-icon-google" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="source-title-line">
+                <h2 class="source-title" id="googleHeading">Google Calendar</h2>
+                <span class="status-pill" id="googleStatusPill">Sin conectar</span>
+              </div>
+              <p class="source-desc">Ideal para reuniones, bloques de tiempo y enlaces de Google Meet o Zoom.</p>
+            </div>
+          </div>
+
+          <label class="apple-switch" aria-label="Activar recordatorios de Google Calendar">
+            <input type="checkbox" id="googleEnabled" checked>
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="source-body" id="googleBody">
+          <div class="form-row action-between-row">
+            <span class="row-label">Cuenta de Google</span>
+            <div class="inline-actions">
+              <button type="button" class="btn btn-tinted btn-compact" id="btnPreviewGoogle">
+                Vista Previa
+              </button>
+              <button type="button" class="btn btn-destructive-subtle btn-compact" id="btnDisconnectGoogle" hidden>
+                Desconectar
+              </button>
+              <button type="button" class="btn btn-primary btn-compact" id="btnConnectGoogle">
