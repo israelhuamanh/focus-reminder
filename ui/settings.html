@@ -63,3 +63,89 @@
                 Desconectar
               </button>
               <button type="button" class="btn btn-primary btn-compact" id="btnConnectGoogle">
+                Continuar con Google en el navegador
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         GROUP 2: NOTION (1-Click Browser OAuth + Template Picker)
+         ===================================================================== -->
+    <section class="grouped-section" aria-labelledby="notionHeading">
+      <div class="group-card">
+        <div class="form-row source-header-row">
+          <div class="source-identity">
+            <div class="source-icon source-icon-notion" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16v16H4z"></path>
+                <path d="M9 8v8"></path>
+                <path d="M9 8l6 8"></path>
+                <path d="M15 8v8"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="source-title-line">
+                <h2 class="source-title" id="notionHeading">Notion</h2>
+                <span class="status-pill" id="notionStatusPill">Sin conectar</span>
+              </div>
+              <p class="source-desc">Sincroniza tus tareas y calendarios de Notion con un solo clic.</p>
+            </div>
+          </div>
+
+          <label class="apple-switch" aria-label="Activar recordatorios de Notion">
+            <input type="checkbox" id="notionEnabled">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="source-body" id="notionBody">
+          <div class="form-row action-between-row">
+            <span class="row-label">Cuenta de Notion</span>
+            <div class="inline-actions">
+              <button type="button" class="btn btn-tinted btn-compact" id="btnPreviewNotion">
+                Vista Previa
+              </button>
+              <button type="button" class="btn btn-primary btn-compact" id="btnConnectNotionOAuth">
+                Continuar con Notion en el navegador
+              </button>
+            </div>
+          </div>
+
+          <!-- Database / Calendar Picker (auto-populated after connecting) -->
+          <div class="form-block" id="notionPickerBlock">
+            <div class="action-between-row">
+              <label class="field-label" for="notionDbSelect">Tu calendario o plantilla de Notion</label>
+              <button type="button" class="btn btn-tinted btn-compact" id="btnFetchNotionDbs">
+                Actualizar lista
+              </button>
+            </div>
+            <select class="apple-select top-gap-sm" id="notionDbSelect">
+              <option value="">— Vincula tu cuenta arriba para elegir tu calendario o plantilla —</option>
+            </select>
+
+            <label class="apple-checkbox-row top-gap-md">
+              <input type="checkbox" id="notionMarkDone" checked>
+              <span class="checkbox-label">Marcar automáticamente la tarea como completada en Notion al pulsar «Completar»</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Save Bar -->
+  <footer class="settings-footer">
+    <span class="footer-note" id="footerSummary">Sincronización automática en segundo plano cada 10 min</span>
+    <div class="inline-actions">
+      <button type="button" class="btn btn-primary" id="btnSaveSettings">
+        Guardar Cambios
+      </button>
+    </div>
+  </footer>
+
+  <script src="settings.js"></script>
+</body>
+</html>
