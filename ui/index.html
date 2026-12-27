@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Reminder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Fullscreen Dynamic Liquid Glass Vibrancy Overlay -->
+  <main class="overlay-container" id="overlayContainer" role="dialog" aria-modal="true" aria-labelledby="reminderTitle" aria-describedby="reminderTime">
+    <div class="vibrancy-backdrop"></div>
+    
+    <!-- Apple HIG Centered Modal Card -->
+    <div class="reminder-card" id="reminderCard">
+      <!-- Ambient Card Glow / Edge Refraction Layer -->
+      <div class="card-glass-specular" aria-hidden="true"></div>
+
+      <!-- Card Header: Origin Calendar Indicator -->
+      <header class="card-header">
+        <div class="calendar-badge" id="calendarBadge">
+          <span class="calendar-indicator-dot" id="calendarDot" aria-hidden="true"></span>
+          <span class="calendar-name" id="calendarName">Google Calendar</span>
+        </div>
+        <div class="urgency-pill" id="urgencyPill">Ahora</div>
+      </header>
+
+      <!-- Card Body: Title and Schedule Details -->
+      <section class="card-content">
+        <h1 class="reminder-title" id="reminderTitle">Reunión de Planificación Estratégica</h1>
+        
+        <div class="reminder-meta-group">
+          <div class="meta-row time-row">
+            <svg class="meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span class="reminder-time" id="reminderTime">16:30 – 17:30</span>
+          </div>
+
+          <div class="meta-row location-row" id="locationRow">
+            <svg class="meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span class="reminder-location" id="reminderLocation">Google Meet / Sala Principal</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card Footer: Apple HIG Action Controls -->
+      <footer class="card-actions">
+        <!-- Secondary Button: Tinted Glass / Translucent -->
+        <button type="button" class="btn btn-secondary" id="btnSnooze" aria-label="Posponer recordatorio por 10 minutos">
+          <span class="btn-label">Posponer 10 min</span>
+          <kbd class="btn-shortcut" aria-hidden="true">Esc</kbd>
+        </button>
+
+        <!-- Primary Button: Prominent Accent Fill -->
+        <button type="button" class="btn btn-primary" id="btnDismiss" aria-label="Descartar o completar recordatorio">
+          <span class="btn-label">Descartar / Completar</span>
+          <kbd class="btn-shortcut" aria-hidden="true">↵</kbd>
+        </button>
+      </footer>
+    </div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
